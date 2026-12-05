@@ -193,29 +193,11 @@ def tick(gain=0.05):
 
 
 # ---------------- MUSIC ----------------
-# 0-5 hook: drone + ticking clock
-d = 5.2
-t = T(d)
-drone = (np.sin(2 * np.pi * 55 * t) + 0.5 * np.sin(2 * np.pi * 82.4 * t) + 0.3 * saw(110, d, 6)) * np.minimum(1, t / 0.8) * np.clip((d - t) / 0.4, 0, 1)
-add(music, 0, fft_filter(drone, hi=500) * 0.22)
-for i in range(10):
-    add(music, 0.15 + i * 0.5, tick(0.06 if i % 2 == 0 else 0.035), pan=0.2 if i % 2 else -0.2)
+# 0-0.7 short lift into the split screen
+add(music, 0.0, riser(0.7, gain=0.2))
 
-# 5-13 before: muted minor pads + sparse plucks
-prog_before = [[57, 60, 64], [50, 57, 62, 65], [53, 57, 60], [52, 56, 59, 64]]  # Am Dm F E
-for i, ch in enumerate(prog_before):
-    add(music, 5.0 + i * 2.0, pad(ch, 2.3, bright=900, gain=0.11))
-    add(music, 5.0 + i * 2.0, bass(ch[0] - 12, 1.9, gain=0.22))
-for i, m in enumerate([76, 72, 74, 71]):
-    add(music, 5.5 + i * 2.0, pluck(m, 1.2, gain=0.09, k=3.5), pan=0.15)
-add(music, 11.8, riser(1.2, gain=0.22))
-
-# 13-14.7 break: low hit pad
-add(music, 13.0, pad([45, 52, 57], 1.8, bright=700, gain=0.1))
-add(music, 13.55, riser(1.15, gain=0.28))
-
-# 14.7-54.4 bright groove, 120 bpm (bar = 2 s)
-G0 = 14.7
+# 0.7-54.4 one 120 bpm groove (bar = 2 s); bars line up with 14.7 and the cart scene
+G0 = 0.7
 prog = [[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]]  # C G Am F
 roots = [48, 43, 45, 41]
 GEND = 54.4
@@ -223,28 +205,36 @@ bar = 0
 while G0 + bar * 2.0 < GEND - 0.01:
     b0 = G0 + bar * 2.0
     ch = prog[bar % 4]
+    intro = b0 < 12.6            # split-screen rounds
+    breakdown = 12.6 <= b0 < 14.6  # headline: pad + riser only
     blen = min(2.0, GEND - b0) + 0.4
-    add(music, b0, pad([m - 12 for m in ch] + [ch[0]], blen, bright=2600, gain=0.075))
+    add(music, b0, pad([m - 12 for m in ch] + [ch[0]], blen, bright=1900 if breakdown else 2600, gain=0.085 if breakdown else 0.075))
     for k in range(16):  # 8th-note bass + 16th arp
         tt = b0 + k * 0.125
-        if tt >= GEND:
+        if tt >= GEND or breakdown:
             break
         if k % 2 == 1:
-            add(music, tt, bass(roots[bar % 4], 0.22, gain=0.26))
+            add(music, tt, bass(roots[bar % 4], 0.22, gain=0.24 if intro else 0.26))
         arp = [ch[0] + 12, ch[2] + 12, ch[1] + 24, ch[2] + 12]
-        if b0 >= 16.9 or k % 2 == 0:
+        if not intro or k % 2 == 0:
             add(music, tt, pluck(arp[k % 4], 0.35, gain=0.055 if k % 2 else 0.075), pan=-0.3 if k % 2 else 0.3)
-    if b0 >= 16.9:  # drums from the cart scene
-        for beat in range(4):
-            tt = b0 + beat * 0.5
-            if tt >= GEND:
-                break
+    for beat in range(4):
+        tt = b0 + beat * 0.5
+        if tt >= GEND or breakdown:
+            break
+        if intro:
+            if b0 >= 2.6:
+                add(music, tt + 0.25, hat(0.04), pan=0.35)
+            if b0 >= 6.6 and beat in (0, 2):
+                add(music, tt, kick(0.32))
+        else:  # full drums from 14.7
             add(music, tt, kick(0.5))
             if beat in (1, 3):
                 add(music, tt, clap(0.16), pan=0.05)
             add(music, tt + 0.25, hat(0.05), pan=0.35)
             add(music, tt, hat(0.03), pan=-0.35)
     bar += 1
+add(music, 13.5, riser(1.2, gain=0.26))
 
 # 54.4-60.4 speed: tension pad, then outro resolve
 add(music, 54.4, pad([45, 52, 57, 60], 3.2, bright=1500, gain=0.1))
@@ -262,24 +252,40 @@ add(music, 63.0, bell(88, 3.0, gain=0.06))
 add(music, 64.4, bell(84, 3.0, gain=0.05))
 
 # ---------------- SFX ----------------
-for i, w in enumerate([0.15, 0.75, 1.35, 1.95]):
-    add(sfx, w - 0.01, impact(0.55, 1.0))
-    add(sfx, w - 0.01, click(0.18))
-add(sfx, 2.88, impact(0.8, 1.8))
-add(sfx, 2.88, bell(88, 1.5, gain=0.06))
-
-for tb in [5.0, 13.0, 14.7, 17.0, 25.4, 33.4, 46.4, 54.4, 60.4]:
+for tb in [17.0, 25.4, 33.4, 46.4, 54.4, 60.4]:
     add(sfx, tb - 0.22, whoosh(0.45, 0.2))
 
-for c in [1.4, 2.6, 3.8]:
-    add(sfx, 5 + c, pop(300, 520, 0.2))
-add(sfx, 5 + 5.15, pop(700, 650, 0.15, 0.08))
-add(sfx, 5 + 5.27, pop(700, 650, 0.1, 0.08))
-
-add(sfx, 13.08, impact(0.6, 1.0))
-add(sfx, 13.5, impact(0.75, 1.5))
-add(sfx, 14.7, impact(0.7, 1.4))
-add(sfx, 14.72, bell(91, 1.6, gain=0.05))
+# split screen intro (0-17 s)
+add(sfx, 0.0, whoosh(0.6, 0.18))
+add(sfx, 0.68, impact(0.6, 1.4))
+add(sfx, 0.25, pop(380, 520, 0.12), pan=-0.5)
+add(sfx, 0.40, pop(520, 900, 0.14), pan=0.5)
+add(sfx, 0.55, pop(600, 1100, 0.14))
+add(sfx, 0.30, whoosh(0.45, 0.11), pan=-0.5)
+add(sfx, 0.45, whoosh(0.45, 0.11), pan=0.5)
+add(sfx, 1.8, whoosh(1.2, 0.07))
+add(sfx, 4.0, pop(420, 300, 0.18), pan=-0.4)
+add(sfx, 4.25, pop(600, 1200, 0.15), pan=0.4)
+add(sfx, 4.27, bell(84, 1.2, gain=0.08), pan=0.4)
+add(sfx, 6.08, whoosh(0.45, 0.18))
+add(sfx, 6.4, pop(500, 900, 0.12))
+add(sfx, 6.85, pop(700, 650, 0.15, 0.08), pan=-0.4)
+add(sfx, 7.15, pop(800, 1400, 0.18), pan=0.4)
+add(sfx, 7.17, bell(93, 1.2, gain=0.06), pan=0.4)
+for i, t0 in enumerate([8.0, 8.45, 8.9]):
+    add(sfx, t0, pop(470, 380, 0.15), pan=-0.45)
+for i, t0 in enumerate([8.0, 8.45, 8.9, 9.35]):
+    add(sfx, t0 + 0.05, bell([79, 83, 86, 91][i], 1.0, gain=0.07), pan=0.45)
+add(sfx, 10.0, pop(280, 200, 0.22, 0.16), pan=-0.4)
+add(sfx, 10.25, pop(600, 1200, 0.15), pan=0.4)
+add(sfx, 10.27, bell(88, 1.4, gain=0.09), pan=0.4)
+add(sfx, 12.7, whoosh(0.6, 0.22))
+add(sfx, 13.15, impact(0.6, 1.0))
+add(sfx, 13.55, impact(0.78, 1.6))
+add(sfx, 13.57, bell(91, 1.6, gain=0.05))
+for i in range(11):
+    add(sfx, 14.4 + i * 0.05, pop(700 + i * 40, 1300 + i * 60, 0.06), pan=-0.7 + i * 0.14)
+add(sfx, 15.3, pop(500, 800, 0.1))
 
 A4 = 17.0
 for c in [1.75, 3.45, 5.15, 7.5]:
@@ -358,7 +364,7 @@ with wave.open(out, 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((mix[: int(DUR * SR)] * 32767).astype('<i2').tobytes())
 print('wrote', out)
-bounds = [0, 5, 13, 14.7, 17, 25.4, 33.4, 46.4, 54.4, 60.4, 67]
+bounds = [0, 6.3, 12.8, 17, 25.4, 33.4, 46.4, 54.4, 60.4, 67]
 for a, b in zip(bounds[:-1], bounds[1:]):
     sl = slice(int(a * SR), int(b * SR))
     r = lambda x: 20 * np.log10(np.sqrt((x[sl] ** 2).mean()) + 1e-9)
