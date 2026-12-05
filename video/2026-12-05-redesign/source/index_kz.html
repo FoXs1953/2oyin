@@ -165,6 +165,14 @@ body{font-family:'IDX','Inter Display','Inter',sans-serif;-webkit-font-smoothing
   </div>
   <div id="strip"></div>
   <div class="abs sub" id="fsub" style="left:0;right:0;top:880px;text-align:center;font-size:36px">Қалай жұмыс істейтінін көріңіз ↓</div>
+  <div class="abs" id="s0intro" style="left:0;top:0;width:1920px;height:1080px;background:#fff">
+    <div class="blob" style="left:560px;top:280px;width:800px;height:520px;background:#ffdede;opacity:.7"></div>
+    <div class="abs" style="left:0;right:0;top:300px;text-align:center">
+      <div class="eyebrow" id="inEb">Жаңарту · желтоқсан 2026</div>
+      <div class="logo" id="inLogo" style="font-size:230px;margin-top:26px"><span style="color:#e5141b">2o</span>iyn</div>
+      <div class="h2" id="inLine" style="font-size:96px;margin-top:22px">сайты <span class="grad">жаңарды!</span></div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ S4 CART ============ -->
@@ -443,6 +451,14 @@ function s0(t) {
     S('sp' + i, { o: clamp(p * 3), s: lerp(0.3, 1, spring(p)), y: (1 - E.out(p)) * 40 + Math.sin(t * 1.5 + i * 0.8) * 5 });
   });
   rise('fsub', t, 17.0, { dy: 24 });
+  // intro title: "2oiyn сайты жаңарды!" while the voice says it, then it lifts off to reveal the split screen
+  const po = P(t, 2.45, 0.45, E.in);
+  S('s0intro', { o: 1 - po, s: lerp(1, 1.08, po), b: po * 14 });
+  $('s0intro').style.display = po >= 1 ? 'none' : 'block';
+  rise('inEb', t, 0.0, { dy: 20 });
+  const pl = clamp((t - 0.05) / 0.7);
+  S('inLogo', { o: clamp(pl * 2.5), s: lerp(1.25, 1, spring(pl)), b: (1 - clamp(pl * 2)) * 20 });
+  rise('inLine', t, 0.45, { dy: 50, blur: 16, s0: 0.95 });
 }
 
 // cart scene geometry (stage coordinates)

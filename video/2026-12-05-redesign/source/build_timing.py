@@ -36,7 +36,7 @@ SPEC = [
     ('s6', None, [('Форматы', 1.65), ('күнін', 2.55), ('хабарлама', 3.6), ('батырмасын', 7.95), ('Чат', 8.95)]),
     ('s7', None, [('Телефоннан', 0.2), ('себет', 1.8), ('әр', 3.0)]),
     ('s8', None, [('он|13', 0.3)]),
-    ('s9', None, [('2oiyn', 0.35), ('Ойындарды', 1.0), ('Сілтеме', 3.2)]),
+    ('s9', None, [('2oiyn|Екіойын|Екі', 0.35), ('Ойындарды', 1.0), ('Сілтеме', 3.2)]),
 ]
 # design-time windows where nothing is animating: a long pause in the voice becomes a hold (freeze) inside one of
 # these; where there is none, the stretch is spread evenly (slow motion). s7/s9 float all the time: no windows.

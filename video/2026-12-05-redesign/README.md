@@ -25,5 +25,5 @@ ffmpeg -framerate 60 -i source/frames/%05d.jpg -i mix.wav -c:v libx264 -crf 17 -
 ```
 
 ## Казахская версия с озвучкой
-`2oiyn — сайт жаңарды (KZ).mp4`: 76,8 с, 1920×1080, 60 fps, −14 LUFS, закадровый голос ElevenLabs (Azhar — Calm & Friendly, Eleven v4, stability 40, similarity 75; «2oiyn» озвучено как «Ту-ойын»).
+`2oiyn — сайт жаңарды (KZ).mp4`: 75,1 с, 1920×1080, 60 fps, −14 LUFS, закадровый голос ElevenLabs (Azhar — Calm & Friendly, Eleven v4, stability 40, similarity 75; «2oiyn» озвучено как «Екіойын»; в начале заставка «2oiyn сайты жаңарды!»).
 Голос — `source/voice/kz_take.mp3` (+ распознавание `.asr.json`), подгонка анимации — `source/timing_kz.js`. Как пересобрать — `source/HANDOFF.md`.
