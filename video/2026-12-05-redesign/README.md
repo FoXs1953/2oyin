@@ -23,3 +23,7 @@ node source/render.cjs 60 67 3            # кадры в source/frames
 python3 source/soundtrack.py mix_raw.wav  # звук, затем loudnorm до −14 LUFS
 ffmpeg -framerate 60 -i source/frames/%05d.jpg -i mix.wav -c:v libx264 -crf 17 -pix_fmt yuv420p -c:a aac out.mp4
 ```
+
+## Казахская версия с озвучкой
+`2oiyn — сайт жаңарды (KZ).mp4`: 76,8 с, 1920×1080, 60 fps, −14 LUFS, закадровый голос ElevenLabs (Azhar — Calm & Friendly, Eleven v4, stability 40, similarity 75; «2oiyn» озвучено как «Ту-ойын»).
+Голос — `source/voice/kz_take.mp3` (+ распознавание `.asr.json`), подгонка анимации — `source/timing_kz.js`. Как пересобрать — `source/HANDOFF.md`.
