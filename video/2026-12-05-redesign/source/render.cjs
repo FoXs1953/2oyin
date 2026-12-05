@@ -9,7 +9,7 @@ const fs = require('fs');
   const t0 = Date.now(); let done = 0;
   await Promise.all([...Array(W).keys()].map(async k => {
     const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
-    await p.goto('file://' + __dirname + '/index.html?render');
+    await p.goto('file://' + __dirname + '/' + (process.env.PAGE || 'index.html') + '?render');
     await p.evaluate(() => window.ready);
     for (let i = start + k; i < end; i += W) {
       await p.evaluate(t => window.render(t), i / fps);

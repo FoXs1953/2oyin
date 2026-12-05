@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>2oiyn — не өзгерді</title>
+<style>
+@font-face{font-family:'IDX';src:url(fonts/InterDisplay-Regular.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'IDX';src:url(fonts/InterDisplay-Medium.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'IDX';src:url(fonts/InterDisplay-SemiBold.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'IDX';src:url(fonts/InterDisplay-Bold.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'IDX';src:url(fonts/InterDisplay-ExtraBold.woff2) format('woff2');font-weight:800}
+@font-face{font-family:'IDX';src:url(fonts/InterDisplay-Black.woff2) format('woff2');font-weight:900}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+body{font-family:'IDX','Inter Display','Inter',sans-serif;-webkit-font-smoothing:antialiased;color:#0a0a0a}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:#fff}
+.scene{position:absolute;inset:0;overflow:hidden;display:none;transform-origin:50% 50%}
+.abs{position:absolute}
+.h1{font-weight:900;font-size:120px;letter-spacing:-0.045em;line-height:.98}
+.h2{font-weight:900;font-size:84px;letter-spacing:-0.04em;line-height:1}
+.sub{font-weight:600;font-size:34px;color:#6e6e73;letter-spacing:-0.01em}
+.eyebrow{font-weight:800;font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:#e5141b}
+.grad{background:linear-gradient(95deg,#ff5a36 0%,#e5141b 50%,#ff2d6f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{display:inline-flex;align-items:center;gap:12px;padding:12px 26px;border-radius:999px;font-weight:700;font-size:26px;background:rgba(255,255,255,.72);border:1px solid rgba(0,0,0,.06);box-shadow:0 14px 34px -16px rgba(0,0,0,.28);backdrop-filter:blur(20px)}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+.word{display:inline-block;transform-origin:50% 60%}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+/* laptop */
+.laptop .lid{background:#111113;border-radius:30px 30px 14px 14px;padding:18px;box-shadow:0 60px 110px -50px rgba(0,0,0,.55),inset 0 0 0 2px #2a2a2e}
+.laptop .screen{position:relative;overflow:hidden;border-radius:10px;background:#fff}
+.laptop .screen img{position:absolute;left:0;top:0;width:100%}
+.laptop .base{height:28px;margin:0 -80px;background:linear-gradient(#e2e2e6,#a8a8b0);border-radius:3px 3px 26px 26px;position:relative;box-shadow:0 30px 40px -20px rgba(0,0,0,.35)}
+.laptop .base:after{content:'';position:absolute;left:50%;top:0;width:200px;height:11px;margin-left:-100px;background:#c4c4ca;border-radius:0 0 14px 14px}
+/* phone */
+.phone{position:absolute;background:#0e0e10;border-radius:62px;padding:13px;box-shadow:0 60px 110px -45px rgba(0,0,0,.55),inset 0 0 0 2px #303034}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:50px;overflow:hidden;background:#fff}
+.phone .island{position:absolute;top:12px;left:50%;width:112px;height:32px;margin-left:-56px;background:#000;border-radius:20px;z-index:5}
+.phone .status{position:absolute;left:0;right:0;top:0;height:54px;background:#fff;z-index:4;font-weight:700;font-size:17px;padding:17px 34px 0;display:flex;justify-content:space-between}
+.phone .status i{display:inline-block;width:26px;height:12px;border:2px solid #0a0a0a;border-radius:4px;margin-top:2px;position:relative}
+.phone .status i:after{content:'';position:absolute;inset:1px;right:5px;background:#0a0a0a;border-radius:1px}
+.phone .shot{position:absolute;left:0;top:54px;width:100%}
+/* callouts */
+.callout{position:absolute;display:flex;align-items:center;gap:22px;padding:22px 30px 22px 22px;border-radius:28px;background:rgba(255,255,255,.82);border:1px solid rgba(0,0,0,.06);box-shadow:0 24px 50px -26px rgba(0,0,0,.35);backdrop-filter:blur(24px);font-weight:800;font-size:34px;letter-spacing:-.02em;line-height:1.1;width:560px}
+.xmark{flex:none;width:56px;height:56px;border-radius:50%;background:#1d1d1f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700}
+.bubble-old{position:absolute;max-width:560px;padding:18px 24px 26px;border-radius:22px 22px 22px 6px;background:#e6f6dc;font-weight:500;font-size:27px;line-height:1.3;box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
+.bubble-old small{position:absolute;right:16px;bottom:6px;font-size:16px;color:#7b8a73}
+/* split intro */
+.win{position:absolute;width:820px;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -40px rgba(0,0,0,.45);border:1px solid rgba(0,0,0,.08)}
+.win-bar{position:relative;height:42px;background:#f3f3f5;display:flex;align-items:center;gap:8px;padding:0 18px;border-bottom:1px solid #e3e3e8}
+.win-bar i{width:13px;height:13px;border-radius:50%;background:#d1d1d6}
+.win-bar span{position:absolute;left:50%;top:8px;width:220px;margin-left:-110px;height:26px;border-radius:8px;background:#e6e6ea;font-weight:600;font-size:15px;color:#6e6e73;text-align:center;line-height:26px}
+.win-scr{position:relative;height:512px;overflow:hidden}
+.win-scr img{position:absolute;left:0;top:0;width:100%}
+.cap2w{left:0;width:960px;top:842px;text-align:center}
+.cap2{display:inline-flex;align-items:center;gap:16px;padding:14px 30px 14px 14px;border-radius:999px;background:#fff;box-shadow:0 18px 40px -22px rgba(0,0,0,.3);font-weight:800;font-size:32px;letter-spacing:-.02em}
+.cap2 .ic{width:48px;height:48px;border-radius:50%;background:#1d1d1f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px}
+.cap2.ok .ic{background:#e5141b}
+.lab2{left:0;width:960px;top:254px;text-align:center;font-weight:700;font-size:26px;color:#8e8e93;letter-spacing:-.01em}
+.wa{position:absolute;padding:18px 28px 34px;border-radius:28px;font-weight:500;font-size:31px;line-height:1.4;box-shadow:0 18px 40px -24px rgba(0,0,0,.35);color:#111}
+.wa-out{background:#dcf8c6;border-bottom-right-radius:8px;transform-origin:100% 100%}
+.wa-out small{position:absolute;right:18px;bottom:8px;font-size:18px;color:#6d7b68}
+.wa-out small b{font-weight:800}
+.wa-in{background:#fff;border-bottom-left-radius:8px;font-weight:600;padding:16px 28px;transform-origin:0% 100%}
+.hl{background-image:linear-gradient(#ffd0d0,#ffd0d0);background-repeat:no-repeat;background-size:0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:6px;padding:0 4px;margin:0 -4px}
+.rbadge{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;padding:14px 30px;border-radius:999px;background:#0a0a0a;color:#fff;font-weight:800;font-size:28px;box-shadow:0 16px 36px -14px rgba(0,0,0,.45)}
+.stripph{position:absolute;top:700px;width:124px;height:124px;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 20px 40px -18px rgba(0,0,0,.45)}
+.stripph img{width:100%;height:100%;object-fit:cover}
+/* game cards */
+.card{position:absolute;width:390px;background:#fff;border-radius:30px;box-shadow:0 30px 60px -36px rgba(0,0,0,.4);border:1px solid #ececef;overflow:hidden}
+.card .ring{position:absolute;inset:0;border-radius:30px;border:4px solid #e5141b;opacity:0;pointer-events:none;z-index:3}
+.card .ph{position:relative;height:258px;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:16px;top:16px;background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:17px}
+.check{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;background:#e5141b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;box-shadow:0 8px 18px -6px rgba(229,20,27,.7)}
+.card .bd{padding:22px 24px 24px}
+.card .nm{font-weight:800;font-size:34px;letter-spacing:-.02em}
+.card .mt{font-weight:500;font-size:20px;color:#6e6e73;margin:8px 0 20px}
+.btn{position:relative;height:60px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:23px;overflow:hidden}
+.btn-add{width:220px;background:#e5141b;color:#fff}
+.btn-add .on{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0a0a0a;opacity:0}
+.cartbar{position:absolute;left:50%;top:868px;width:780px;margin-left:-390px;height:104px;border-radius:999px;background:#0a0a0a;color:#fff;display:flex;align-items:center;padding:0 14px 0 18px;gap:22px;box-shadow:0 40px 70px -30px rgba(0,0,0,.6)}
+.cb-ic{position:relative;width:72px;height:72px;border-radius:50%;background:#1f1f22;display:flex;align-items:center;justify-content:center}
+.cb-badge{position:absolute;right:-4px;top:-4px;min-width:32px;height:32px;border-radius:16px;background:#e5141b;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center}
+.cb-txt{position:relative;flex:1;height:50px;overflow:hidden;font-weight:700;font-size:32px}
+.cb-txt span{position:absolute;left:0;top:4px;white-space:nowrap}
+.cb-cta{height:76px;padding:0 36px;border-radius:999px;background:#e5141b;font-weight:800;font-size:28px;display:flex;align-items:center;gap:12px}
+.fly{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#e5141b;box-shadow:0 6px 16px rgba(229,20,27,.6);opacity:0;z-index:20}
+.cursor{position:absolute;width:40px;height:52px;z-index:30;transform-origin:0 0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.ripple{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:4px solid rgba(255,255,255,.95);opacity:0;z-index:29}
+.ripple.dark{border-color:rgba(229,20,27,.8)}
+/* price */
+.price{font-weight:900;font-size:230px;letter-spacing:-.05em;font-variant-numeric:tabular-nums;line-height:1}
+.trk{position:absolute;top:720px;width:400px}
+.trk .bar{height:14px;border-radius:7px;background:#ececef;overflow:hidden}
+.trk .bar b{display:block;height:100%;width:0;background:#e5141b;border-radius:7px}
+.trk .l{font-weight:800;font-size:34px;margin-top:20px;letter-spacing:-.02em}
+.trk .p{font-weight:600;font-size:26px;color:#8e8e93;margin-top:4px}
+.badge{display:inline-flex;padding:12px 26px;border-radius:999px;background:#fdecec;color:#b3121a;font-weight:800;font-size:30px}
+/* send card */
+.send{position:absolute;left:120px;top:228px;width:860px;height:800px;border-radius:40px;background:#0b0b0c;color:#fff;padding:40px 44px;box-shadow:0 50px 90px -40px rgba(0,0,0,.6)}
+.flab{font-weight:600;font-size:21px;color:#8e8e93;margin-bottom:14px}
+.flab em{font-style:normal;color:#5c5c61}
+.chips{display:flex;gap:12px;margin-bottom:28px}
+.chip{position:relative;padding:14px 18px;border-radius:999px;border:1.5px solid #3a3a3e;font-weight:700;font-size:20px;white-space:nowrap}
+.chip .on{position:absolute;inset:-1.5px;border-radius:999px;background:#fff;color:#0a0a0a;display:flex;align-items:center;justify-content:center;opacity:0}
+.inp{height:66px;border-radius:18px;background:#19191b;border:1.5px solid #2e2e32;padding:0 24px;display:flex;align-items:center;font-weight:600;font-size:26px;margin-bottom:28px;color:#fff}
+.inp .ph{color:#5c5c61}
+.msg{position:relative;height:262px;border-radius:22px;background:#1c1c1e;padding:20px 26px;font-weight:500;font-size:22px;line-height:1.42;white-space:pre-wrap;color:#f2f2f2;margin-bottom:26px}
+.caret{display:inline-block;width:3px;height:26px;background:#e5141b;vertical-align:-5px;margin-left:2px}
+.sendbtn{position:relative;height:88px;border-radius:999px;background:#e5141b;display:flex;align-items:center;justify-content:center;gap:16px;font-weight:800;font-size:31px}
+/* messenger */
+.chat-h{position:absolute;left:0;right:0;top:54px;height:84px;background:#f6f6f6;border-bottom:1px solid #e2e2e2;display:flex;align-items:center;gap:14px;padding:0 20px;z-index:3}
+.av{width:52px;height:52px;border-radius:50%;background:#e5141b;color:#fff;font-weight:900;font-size:21px;display:flex;align-items:center;justify-content:center;letter-spacing:-.04em}
+.chat-n{font-weight:800;font-size:22px}
+.chat-s{position:relative;font-weight:500;font-size:16px;color:#8e8e93;height:20px}
+.chat-s span{position:absolute;left:0;top:0;white-space:nowrap}
+.chat-bg{position:absolute;left:0;right:0;top:138px;bottom:0;background:#ece5dd;background-image:radial-gradient(rgba(0,0,0,.035) 2px,transparent 2px);background-size:26px 26px}
+.sent{position:absolute;right:16px;bottom:120px;width:330px;padding:14px 18px 30px;border-radius:20px 20px 6px 20px;background:#d9fdd3;font-weight:500;font-size:18.5px;line-height:1.38;white-space:pre-wrap;color:#111;box-shadow:0 2px 2px rgba(0,0,0,.08);transform-origin:100% 100%}
+.sent small{position:absolute;right:14px;bottom:8px;font-size:14px;color:#6d7b68}
+.sent small b{font-weight:800;margin-left:4px}
+.compose{position:absolute;left:12px;right:12px;bottom:26px;height:58px;border-radius:29px;background:#fff;display:flex;align-items:center;padding:0 22px;color:#9a9a9f;font-weight:500;font-size:19px}
+/* misc */
+.chip-d{display:inline-flex;align-items:center;gap:12px;padding:18px 30px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:30px;backdrop-filter:blur(16px)}
+.logo{font-weight:900;letter-spacing:-.06em;line-height:1}
+.ringph{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;overflow:hidden;box-shadow:0 24px 44px -20px rgba(0,0,0,.45);border:5px solid #fff}
+.ringph img{width:100%;height:100%;object-fit:cover}
+.cap{position:absolute;width:420px;text-align:center;font-weight:700;font-size:28px;letter-spacing:-.01em;color:#1d1d1f}
+.cap span{position:absolute;left:0;right:0;top:0}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- ============ S0 SPLIT BEFORE / AFTER ============ -->
+<section class="scene" id="s0" style="background:#fff">
+  <div class="blob" style="left:1250px;top:-260px;width:820px;height:620px;background:#ffd9d9;opacity:.6"></div>
+  <div class="abs" id="s0L" style="left:0;top:0;width:960px;height:1080px;background:#ededf0"></div>
+  <div class="abs" id="s0left" style="left:0;top:0;width:960px;height:1080px">
+    <div class="abs h2" id="s0lab0" style="left:0;width:960px;top:92px;text-align:center;font-size:60px;color:#8e8e93">Бұрын</div>
+    <div class="win abs" id="win0" style="left:70px;top:244px"><div class="win-bar"><i></i><i></i><i></i><span>2oiyn</span></div><div class="win-scr"><img id="win0img" src="img_kz/old-full.jpg"></div></div>
+    <div class="abs cap2w" id="cap0"><span class="cap2"><span class="ic">✕</span>Себетсіз ойындар тізімі</span></div>
+    <div class="abs lab2" id="l2lab">WhatsApp-қа не келетін</div>
+    <div class="wa wa-out" id="l2b0" style="left:300px;top:318px">Сәлеметсіз бе! Ойындарға тапсырыс<br>бергім келеді («Кач Мяч»).<small>12:30 ✓✓</small></div>
+    <div class="wa wa-in" id="l2q0" style="left:110px;top:500px">Қай күнге?</div>
+    <div class="wa wa-in" id="l2q1" style="left:110px;top:594px">Қандай формат?</div>
+    <div class="wa wa-in" id="l2q2" style="left:110px;top:688px">Басқа ойындар ше?</div>
+    <div class="abs cap2w" id="cap2"><span class="cap2"><span class="ic">✕</span>Бір ойын — сосын ұзақ нақтылау</span></div>
+  </div>
+  <div class="abs" id="s0right" style="left:960px;top:0;width:960px;height:1080px">
+    <div class="abs h2" id="s0lab1" style="left:0;width:960px;top:92px;text-align:center;font-size:60px"><span class="grad">Қазір</span></div>
+    <div class="win abs" id="win1" style="left:70px;top:244px"><div class="win-bar"><i></i><i></i><i></i><span>2oiyn</span></div><div class="win-scr"><img id="win1img" src="img_kz/new-full.jpg"></div></div>
+    <div class="abs cap2w" id="cap1"><span class="cap2 ok"><span class="ic">✓</span>Себеті мен сүзгісі бар каталог</span></div>
+    <div class="abs lab2" id="r2lab">Енді не келеді</div>
+    <div class="wa wa-out" id="r2b" style="left:110px;top:318px;width:740px">Сәлеметсіз бе! 2oiyn ойындарына тапсырыс бергім келеді:<br><span class="hl" id="hl0">1. Кач Мяч<br>2. Арқан тарту<br>3. Ракетомания</span><br><span class="hl" id="hl1">Формат: Толық кеш форматы</span><br><span class="hl" id="hl2">Күні: 20.12.2026</span><br><span class="hl" id="hl3">Прайс бойынша сомасы: 70 000 ₸</span><small>12:30 <b id="r2tick">✓✓</b></small></div>
+    <div class="abs cap2w" id="cap3"><span class="cap2 ok"><span class="ic">✓</span>Бәрі бірден — бір хабарламамен</span></div>
+  </div>
+  <div class="abs" id="s0div" style="left:958px;top:0;width:4px;height:1080px;background:#e5141b"></div>
+  <div class="abs" id="s0badge" style="left:960px;top:196px;width:0;height:0">
+    <div class="rbadge" id="rb0">Сайт</div><div class="rbadge" id="rb1">Өтінім</div>
+  </div>
+  <div class="abs" id="s0fin" style="left:0;right:0;top:250px;text-align:center">
+    <div class="h1" id="f0" style="font-size:120px">Ойындарды таңдадыңыз —</div>
+    <div class="h1" id="f1" style="font-size:106px;margin-top:14px"><span class="grad">бір хабарламамен жібердіңіз.</span></div>
+  </div>
+  <div id="strip"></div>
+  <div class="abs sub" id="fsub" style="left:0;right:0;top:880px;text-align:center;font-size:36px">Қалай жұмыс істейтінін көріңіз ↓</div>
+</section>
+
+<!-- ============ S4 CART ============ -->
+<section class="scene" id="s4" style="background:#fbfbfc">
+  <div class="blob" style="left:1300px;top:-300px;width:900px;height:700px;background:#ffd9d9"></div>
+  <div class="abs h2" id="s4title" style="left:132px;top:84px">Ойындарды <span class="grad">себетке</span> салыңыз</div>
+  <div class="abs sub" id="s4sub" style="left:134px;top:186px">Қанша болса да. Тіркелусіз.</div>
+  <div id="cards"></div>
+  <div class="cartbar" id="cartbar">
+    <div class="cb-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cb-badge" id="cbbadge">1</span></div>
+    <div class="cb-txt"><span id="cbA"></span><span id="cbB"></span></div>
+    <div class="cb-cta" id="cbcta">Рәсімдеу <span style="font-size:30px">→</span></div>
+  </div>
+  <div class="fly" id="fly"></div>
+  <div class="ripple" id="s4rip"></div>
+  <svg class="cursor" id="s4cur" viewBox="0 0 28 40"><path d="M2 2 L2 33 L9.5 26 L14.5 37.5 L20 35 L15 23.8 L25 23.8 Z" fill="#0a0a0a" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>
+</section>
+
+<!-- ============ S5 PRICE ============ -->
+<section class="scene" id="s5" style="background:#fff">
+  <div class="blob" style="left:560px;top:280px;width:800px;height:420px;background:#ffe1e1;opacity:.6"></div>
+  <div class="abs" style="left:0;right:0;top:92px;text-align:center">
+    <div class="eyebrow" id="s5eb">Форматтар мен бағалар</div>
+    <div class="h2" id="s5title" style="margin-top:18px;font-size:92px">Бағасы <span class="grad">өзі</span> есептеледі</div>
+  </div>
+  <div class="abs price" id="s5price" style="left:0;right:0;top:340px;text-align:center"><span id="s5num">0</span><span style="font-size:170px;margin-left:24px">₸</span></div>
+  <div class="trk" id="tk0" style="left:330px"><div class="bar"><b id="tb0"></b></div><div class="l">1 ойын</div><div class="p">30 000 ₸</div></div>
+  <div class="trk" id="tk1" style="left:760px"><div class="bar"><b id="tb1"></b></div><div class="l">2 ойын</div><div class="p">50 000 ₸</div></div>
+  <div class="trk" id="tk2" style="left:1190px"><div class="bar"><b id="tb2"></b></div><div class="l">3 ойын</div><div class="p">70 000 ₸</div></div>
+  <div class="abs" style="left:0;right:0;top:918px;text-align:center;height:70px">
+    <span class="badge abs" id="s5badgeA" style="left:50%;transform:translateX(-50%)">10 000 ₸ үнемдеу</span>
+  </div>
+  <div class="abs" style="left:0;right:0;top:918px;text-align:center"><span class="badge" id="s5badgeB">20 000 ₸ үнемдеу · үшінші ойын небәрі +20 000 ₸</span></div>
+</section>
+
+<!-- ============ S6 ONE MESSAGE ============ -->
+<section class="scene" id="s6" style="background:#f4f4f6">
+  <div class="blob" style="left:1100px;top:-200px;width:900px;height:800px;background:#ffd9d9;opacity:.5"></div>
+  <div class="abs h2" id="s6title" style="left:120px;top:58px;font-size:78px">Бәрі — <span class="grad">бір хабарламамен</span></div>
+  <div class="abs sub" id="s6sub" style="left:122px;top:156px;height:44px;width:1000px;font-size:31px"><span class="abs" id="s6subA" style="left:0;top:0;white-space:nowrap">Формат, күні мен сомасы — мәтінде дайын.</span><span class="abs" id="s6subB" style="left:0;top:0;white-space:nowrap">Чат дайын мәтінмен ашылады. Формасыз.</span></div>
+  <div class="send" id="s6card">
+    <div class="flab">Формат <em>— міндетті емес</em></div>
+    <div class="chips"><div class="chip" id="chip0">Толық кеш форматы<span class="on">Толық кеш форматы</span></div><div class="chip">Мейрамхана форматы</div><div class="chip">«Өзің ойна» форматы</div></div>
+    <div class="flab">Іс-шара күні <em>— міндетті емес</em></div>
+    <div class="inp" id="s6date"><span class="ph" id="s6dph">кк.аа.жжжж</span><span id="s6dval"></span></div>
+    <div class="flab">WhatsApp-қа кететін хабарлама</div>
+    <div class="msg"><span id="s6msg"></span><span class="caret" id="s6caret"></span></div>
+    <div class="sendbtn" id="s6btn"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5Z"/></svg>WhatsApp-қа жіберу</div>
+  </div>
+  <div class="phone" id="s6phone" style="left:1170px;top:130px;width:460px;height:900px">
+    <div class="scr">
+      <div class="island"></div>
+      <div class="status"><span>12:30</span><i></i></div>
+      <div class="chat-h"><span style="font-size:30px;color:#e5141b;font-weight:600">‹</span><div class="av">2o</div><div><div class="chat-n">2oiyn</div><div class="chat-s"><span id="csA">желіде</span><span id="csB" style="color:#e5141b">жазып жатыр…</span></div></div></div>
+      <div class="chat-bg"></div>
+      <div class="sent" id="s6sent"></div>
+      <div class="compose">Хабарлама</div>
+    </div>
+  </div>
+  <div class="ripple dark" id="s6rip"></div>
+  <svg class="cursor" id="s6cur" viewBox="0 0 28 40"><path d="M2 2 L2 33 L9.5 26 L14.5 37.5 L20 35 L15 23.8 L25 23.8 Z" fill="#0a0a0a" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>
+</section>
+
+<!-- ============ S7 PHONES ============ -->
+<section class="scene" id="s7" style="background:#fff">
+  <div class="blob" style="left:400px;top:300px;width:1100px;height:600px;background:#ffe3e3;opacity:.6"></div>
+  <div class="abs" style="left:0;right:0;top:54px;text-align:center">
+    <div class="h2" id="s7title" style="font-size:84px">Телефоннан да <span class="grad">ыңғайлы</span></div>
+  </div>
+  <div id="phones"></div>
+</section>
+
+<!-- ============ S8 SPEED ============ -->
+<section class="scene" id="s8" style="background:#08080a;color:#fff">
+  <div class="blob" style="left:300px;top:120px;width:1300px;height:500px;background:#e5141b;opacity:.14"></div>
+  <div class="abs" style="left:0;right:0;top:96px;text-align:center">
+    <div class="eyebrow" id="s8eb" style="color:#ff5a5f">Жылдамдық</div>
+    <div class="h1" id="s8big" style="font-size:230px;margin-top:6px"><span class="grad">13 есе</span></div>
+    <div class="h2" id="s8line" style="font-size:64px;margin-top:6px;color:#f5f5f7">телефонда жеңілірек</div>
+  </div>
+  <div class="abs" id="s8bars" style="left:360px;top:640px;width:1200px">
+    <div style="display:flex;justify-content:space-between;font-weight:700;font-size:28px;color:#8e8e93;margin-bottom:14px"><span>Беттің салмағы</span><span id="s8mb" style="color:#fff;font-weight:900;font-size:40px;font-variant-numeric:tabular-nums">10,2 МБ</span></div>
+    <div style="height:26px;border-radius:13px;background:#1c1c1f;overflow:hidden"><b id="s8fill" style="display:block;height:100%;width:100%;border-radius:13px;background:linear-gradient(90deg,#ff5a36,#e5141b)"></b></div>
+  </div>
+  <div class="abs" id="s8chips" style="left:0;right:0;top:850px;display:flex;justify-content:center;gap:18px">
+    <span class="chip-d">Ойын сүзгілері</span><span class="chip-d">Ойын карточкасы</span><span class="chip-d">RU / KZ</span><span class="chip-d">Себет сақталады</span>
+  </div>
+</section>
+
+<!-- ============ S9 OUTRO ============ -->
+<section class="scene" id="s9" style="background:#fff">
+  <div class="blob" style="left:560px;top:300px;width:800px;height:500px;background:#ffdede;opacity:.7"></div>
+  <div id="ring"></div>
+  <div class="abs" style="left:0;right:0;top:300px;text-align:center">
+    <div class="logo" id="s9logo" style="font-size:250px"><span style="color:#e5141b">2o</span>iyn</div>
+    <div class="h2" id="s9line" style="font-size:54px;margin-top:34px;letter-spacing:-.03em">Ойындарды таңдаңыз — <span class="grad">бір хабарламамен жіберіңіз.</span></div>
+    <div style="margin-top:46px"><span class="pill" id="s9pill" style="background:#0a0a0a;color:#fff;font-size:30px;padding:18px 34px">Сілтеме — профильде ↗</span></div>
+  </div>
+</section>
+
+</div>
+
+<script src="timing_kz.js"></script>
+<script>
+// ---------- helpers ----------
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+function bez(x1, y1, x2, y2) {
+  const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+  const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  const sx = t => ((ax * t + bx) * t + cx) * t, sy = t => ((ay * t + by) * t + cy) * t;
+  const dx = t => (3 * ax * t + 2 * bx) * t + cx;
+  return x => { if (x <= 0) return 0; if (x >= 1) return 1; let t = x;
+    for (let i = 0; i < 8; i++) { const e = sx(t) - x, d = dx(t); if (Math.abs(e) < 1e-6 || Math.abs(d) < 1e-6) break; t -= e / d; }
+    return sy(clamp(t)); };
+}
+const E = { out: bez(.16, 1, .3, 1), inOut: bez(.65, 0, .35, 1), soft: bez(.25, .1, .25, 1), in: bez(.55, 0, .9, .4), lin: x => clamp(x) };
+const spring = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.exp(-6.2 * x) * Math.cos(10.5 * x);
+const P = (t, t0, d, e = E.out) => e(clamp((t - t0) / d));
+function S(el, o) {
+  if (typeof el === 'string') el = $(el);
+  const op = o.o === undefined ? 1 : o.o;
+  el.style.opacity = op;
+  el.style.transform = `translate(${(o.x || 0).toFixed(2)}px,${(o.y || 0).toFixed(2)}px) scale(${(o.s === undefined ? 1 : o.s).toFixed(4)}) rotate(${(o.r || 0).toFixed(2)}deg)`;
+  el.style.filter = o.b > 0.05 ? `blur(${o.b.toFixed(2)}px)` : (o.f || '');
+  el.style.visibility = op <= 0.001 ? 'hidden' : 'visible';
+}
+// Apple-style rise: fade + slide + unblur
+function rise(el, t, t0, { d = .8, dy = 50, blur = 14, s0 = 1, dx = 0 } = {}) {
+  const p = P(t, t0, d);
+  S(el, { o: clamp(p * 1.4), y: (1 - p) * dy, x: (1 - p) * dx, b: (1 - p) * blur, s: lerp(s0, 1, p) });
+  return p;
+}
+const fmt = n => Math.round(n).toLocaleString('ru-RU').replace(/ /g, ' ');
+
+// ---------- build dynamic parts ----------
+const GAMES = [
+  { slug: 'kach-myach', name: 'Кач Мяч', tag: 'Белсенді', meta: '8 адамға дейін · 10–15 мин' },
+  { slug: 'arkan-tartu', name: 'Арқан тарту', tag: 'Ұлттық', meta: '2–4 команда · 10–15 мин' },
+  { slug: 'raketomaniya', name: 'Ракетомания', tag: 'Экранмен', meta: '3–5 жұп · 10–15 мин' },
+  { slug: 'serde-podskazhet', name: 'Сердце подскажет', tag: 'Жұптарға', meta: '5–6 жұп · 10–15 мин' },
+];
+$('cards').innerHTML = GAMES.map((g, i) => `
+  <div class="card" id="card${i}" style="left:${132 + i * 422}px;top:262px">
+    <div class="ring" id="ring${i}"></div>
+    <div class="ph"><img src="img/${g.slug}-640.webp"><span class="tag">${g.tag}</span><span class="check" id="chk${i}">✓</span></div>
+    <div class="bd"><div class="nm">${g.name}</div><div class="mt">${g.meta}</div>
+      <div class="btn btn-add" id="btn${i}"><span id="btnl${i}">+&nbsp;Себетке</span><span class="on" id="btno${i}">✓&nbsp;Себетте</span></div></div>
+  </div>`).join('');
+
+const PH = [
+  { img: '../img_kz/new-m-catalog-added.jpg', cap: 'Себет әрқашан қол астында' },
+  { img: '../img_kz/new-m-sheet.jpg', cap: 'Әр ойын туралы толық', img2: '../img_kz/new-m-send.jpg', cap2: 'Бір басумен жіберу' },
+  { img: '../img_kz/new-m-menu.jpg', cap: 'Толық экранды мәзір' },
+];
+$('phones').innerHTML = PH.map((p, i) => `
+  <div class="phone" id="ph${i}" style="left:${960 - 195 + (i - 1) * 480}px;top:196px;width:390px;height:740px">
+    <div class="scr"><div class="island"></div><div class="status"><span>9:41</span><i></i></div>
+      <img class="shot" src="img/${p.img}">${p.img2 ? `<img class="shot" id="ph${i}b" src="img/${p.img2}">` : ''}</div>
+  </div>
+  <div class="cap" id="pcap${i}" style="left:${960 - 210 + (i - 1) * 480}px;top:966px"><span id="pcap${i}a">${p.cap}</span>${p.cap2 ? `<span id="pcap${i}b">${p.cap2}</span>` : ''}</div>`).join('');
+
+const RING = ['kach-myach', 'altybakan', 'asyki', 'arkan-tartu', 'baby-battle', 'zvezdniy-chas', 'raketomaniya', 'gorshkomaniya', 'serde-podskazhet', 'shumomer', 'kokpar'];
+const RINGPOS = [[230, 210], [520, 120], [1400, 120], [1690, 220], [140, 520], [1780, 520], [250, 850], [560, 960], [1360, 960], [1670, 850], [960, 110]];
+$('ring').innerHTML = RING.map((s, i) => `<div class="ringph" id="rp${i}" style="left:${RINGPOS[i][0]}px;top:${RINGPOS[i][1]}px;${i === 10 ? 'width:110px;height:110px;margin:-55px 0 0 -55px' : ''}"><img src="img/${s}-640.webp"></div>`).join('');
+
+const MSG = 'Сәлеметсіз бе! 2oiyn ойындарына тапсырыс бергім келеді:\n1. Кач Мяч\n2. Арқан тарту\n3. Ракетомания\nФормат: Толық кеш форматы\nКүні: 20.12.2026\nПрайс бойынша сомасы: 70 000 ₸';
+$('s6sent').innerHTML = MSG + '<small>12:30<b id="ticks">✓✓</b></small>';
+
+// ---------- timeline ----------
+const SC = [
+  { id: 's0', a: 0, b: 18.7, f: s0 },
+  { id: 's4', a: 18.7, b: 27.1, f: s4 },
+  { id: 's5', a: 27.1, b: 35.1, f: s5 },
+  { id: 's6', a: 35.1, b: 48.1, f: s6 },
+  { id: 's7', a: 48.1, b: 56.1, f: s7 },
+  { id: 's8', a: 56.1, b: 62.1, f: s8 },
+  { id: 's9', a: 62.1, b: 68.7, f: s9 },
+];
+let DURATION = window.TIMING ? window.TIMING.duration : 68.7;
+window.DURATION = DURATION;
+window.SCENES = SC.map(s => ({ id: s.id, a: s.a, b: s.b }));
+
+// optional retiming (generated from the voice-over): scene bounds + per-scene time warp
+if (window.TIMING) {
+  SC.forEach(sc => { const T = window.TIMING.scenes[sc.id]; if (T) { sc.a = T[0]; sc.b = T[1]; } sc.warp = (window.TIMING.warp || {})[sc.id]; });
+  window.DURATION = window.TIMING.duration;
+}
+function warpLocal(sc, lt) {
+  const W = sc.warp; if (!W) return lt;           // W: [[actualLocal, designLocal], ...] ascending
+  if (lt <= W[0][0]) return W[0][1] + (lt - W[0][0]);
+  for (let i = 0; i < W.length - 1; i++) {
+    const [a0, d0] = W[i], [a1, d1] = W[i + 1];
+    if (lt <= a1) return d0 + (lt - a0) * (d1 - d0) / (a1 - a0);
+  }
+  const L = W[W.length - 1]; return L[1] + (lt - L[0]);
+}
+function render(t) {
+  SC.forEach((sc, i) => {
+    const el = $(sc.id);
+    const first = i === 0, last = i === SC.length - 1;
+    const tin = sc.a - 0.12, tout = sc.b - 0.12;
+    if (t < (first ? -1 : tin) || t > (last ? 1e9 : sc.b + 0.2)) { el.style.display = 'none'; return; }
+    el.style.display = 'block';
+    el.style.zIndex = i;
+    const pin = first ? 1 : P(t, tin, 0.32, E.out);
+    const pout = last ? 0 : P(t, tout, 0.3, E.in);
+    S(el, { o: pin * (1 - pout), s: lerp(1.06, 1, pin) * lerp(1, 0.95, pout), b: (1 - pin) * 10 + pout * 6 });
+    sc.f(warpLocal(sc, t - sc.a), t);
+  });
+}
+window.render = render;
+
+// ---------- scenes ----------
+// ---------- S0: split screen before / after ----------
+const STRIP = ['kach-myach', 'altybakan', 'asyki', 'arkan-tartu', 'baby-battle', 'zvezdniy-chas', 'raketomaniya', 'gorshkomaniya', 'serde-podskazhet', 'shumomer', 'kokpar'];
+$('strip').innerHTML = STRIP.map((s, i) => `<div class="stripph" id="sp${i}" style="left:${168 + i * 146}px"><img src="img/${s}-640.webp"></div>`).join('');
+function popIn(id, t, t0, { d = 0.5, s0 = 0.6, dy = 30 } = {}) {
+  const p = clamp((t - t0) / d);
+  S(id, { o: clamp(p * 3), s: lerp(s0, 1, spring(p)), y: (1 - E.out(p)) * dy });
+  return p;
+}
+function s0(t) {
+  const fin = P(t, 14.0, 0.65, E.inOut);
+  // divider and halves
+  const pd = P(t, 0.05, 0.6, E.out);
+  S('s0div', { o: clamp(pd * 4) * (1 - fin) });
+  $('s0div').style.transform += ` scaleY(${(pd * (1 - fin)).toFixed(4)})`;
+  S('s0L', { o: clamp(pd * 2) * (1 - fin) });
+  S('s0left', { o: 1 - fin, x: -fin * 420 });
+  S('s0right', { o: 1 - fin, x: fin * 420 });
+  rise('s0lab0', t, 0.25, { dy: 30 });
+  rise('s0lab1', t, 0.4, { dy: 30 });
+  // round badge on the divider
+  const pb = clamp((t - 0.55) / 0.5);
+  const sw = P(t, 6.4, 0.45, E.inOut);
+  S('s0badge', { o: clamp(pb * 3) * (1 - fin), s: lerp(0.5, 1, spring(pb)) });
+  $('rb0').style.opacity = 1 - sw;
+  $('rb0').style.transform = `translate(-50%,-50%) translateY(${(-sw * 34).toFixed(1)}px) scale(${1 - sw * 0.3})`;
+  $('rb1').style.opacity = sw;
+  $('rb1').style.transform = `translate(-50%,-50%) translateY(${((1 - sw) * 34).toFixed(1)}px) scale(${0.7 + sw * 0.3})`;
+  // round 1: the sites
+  const pe = P(t, 6.3, 0.45, E.in);
+  ['win0', 'win1'].forEach((id, i) => {
+    rise(id, t, 0.35 + i * 0.15, { d: 0.9, dy: 80, s0: 0.94 });
+    if (t > 6.3) S(id, { o: 1 - pe, s: lerp(1, 0.9, pe), b: pe * 10, y: -pe * 20 });
+  });
+  const ps = P(t, 1.4, 3.2, E.inOut);
+  $('win0img').style.transform = `translateY(${(-ps * 1150).toFixed(1)}px)`;
+  $('win1img').style.transform = `translateY(${(-ps * 564).toFixed(1)}px)`;
+  ['cap0', 'cap1'].forEach((id, i) => {
+    rise(id, t, [3.0, 4.6][i], { dy: 30 });
+    if (t > 6.3) S(id, { o: 1 - pe, y: pe * 20 });
+  });
+  // round 2: the message
+  rise('l2lab', t, 6.6, { dy: 20 });
+  rise('r2lab', t, 6.75, { dy: 20 });
+  popIn('l2b0', t, 6.85, { s0: 0.7 });
+  popIn('r2b', t, 9.4, { s0: 0.75, dy: 40 });
+  [7.6, 8.05, 8.5].forEach((t0, i) => popIn('l2q' + i, t, t0, { s0: 0.6, dy: 20 }));
+  [10.0, 10.45, 10.9, 11.35].forEach((t0, i) => {
+    const p = P(t, t0, 0.4, E.out);
+    const el = $('hl' + i);
+    el.style.backgroundSize = `${(p * 100).toFixed(1)}% 100%`;
+    el.style.color = p > 0.5 ? '#9d0f16' : '#111';
+  });
+  $('r2tick').style.color = t > 10.1 ? '#34b7f1' : '#6d7b68';
+  rise('cap2', t, 8.9, { dy: 30 });
+  rise('cap3', t, 11.9, { dy: 30 });
+  // finale
+  rise('f0', t, 14.35, { dy: 60, blur: 18, s0: 0.96 });
+  rise('f1', t, 15.25, { dy: 60, blur: 18, s0: 0.96 });
+  STRIP.forEach((_, i) => {
+    const p = clamp((t - 16.1 - i * 0.05) / 0.55);
+    S('sp' + i, { o: clamp(p * 3), s: lerp(0.3, 1, spring(p)), y: (1 - E.out(p)) * 40 + Math.sin(t * 1.5 + i * 0.8) * 5 });
+  });
+  rise('fsub', t, 17.0, { dy: 24 });
+}
+
+// cart scene geometry (stage coordinates)
+const BTN = [0, 1, 2, 3].map(i => ({ x: 132 + i * 422 + 24 + 110, y: 262 + 258 + 22 + 41 + 8 + 24 + 20 + 30 }));
+const CART_IC = { x: 960 - 390 + 18 + 36, y: 868 + 52 };
+const CTA = { x: 960 + 390 - 14 - 110, y: 868 + 52 };
+const ADD = [1.85, 3.55, 5.25];
+const CNT = ['', '1 ойын · 30 000 ₸', '2 ойын · 50 000 ₸', '3 ойын · 70 000 ₸'];
+
+function cursorPath(t, keys) {
+  // keys: [[time, x, y], ...]; moves with inOut easing between keys
+  if (t <= keys[0][0]) return { x: keys[0][1], y: keys[0][2] };
+  for (let i = 0; i < keys.length - 1; i++) {
+    const [t0, x0, y0] = keys[i], [t1, x1, y1] = keys[i + 1];
+    if (t <= t1) { const p = E.inOut(clamp((t - t0) / (t1 - t0))); return { x: lerp(x0, x1, p), y: lerp(y0, y1, p) - Math.sin(p * Math.PI) * 40 * (Math.abs(x1 - x0) > 60 ? 1 : 0) }; }
+  }
+  const k = keys[keys.length - 1]; return { x: k[1], y: k[2] };
+}
+function clickAmt(t, clicks) { let a = 0; clicks.forEach(c => { const d = t - c; if (d > 0 && d < 0.3) a = Math.max(a, Math.sin(d / 0.3 * Math.PI)); }); return a; }
+function ripple(id, t, clicks, pos) {
+  let shown = false;
+  clicks.forEach((c, i) => { const d = t - c; if (d >= 0 && d < 0.55) { const p = d / 0.55; const q = pos[i]; S(id, { o: (1 - p) * 0.9, s: lerp(0.2, 1.4, E.out(p)) }); $(id).style.left = q.x + 'px'; $(id).style.top = q.y + 'px'; shown = true; } });
+  if (!shown) S(id, { o: 0 });
+}
+
+function s4(t) {
+  rise('s4title', t, 0.2, { dy: 40 });
+  rise('s4sub', t, 0.38, { dy: 30 });
+  for (let i = 0; i < 4; i++) {
+    rise('card' + i, t, 0.45 + i * 0.09, { d: 0.9, dy: 110, blur: 12, s0: 0.96 });
+    const a = i < 3 ? ADD[i] : 1e9;
+    const pa = clamp((t - a) / 0.45);
+    S('btno' + i, { o: clamp((t - a) / 0.2) });
+    S('btnl' + i, { o: 1 - clamp((t - a) / 0.2) });
+    S('ring' + i, { o: clamp((t - a) / 0.25) });
+    S('chk' + i, { o: clamp(pa * 3), s: spring(pa) });
+    const press = clickAmt(t, [a - 0.1]);
+    $('btn' + i).style.transform = `scale(${1 - press * 0.06})`;
+    if (t > a && t < a + 0.6) { const q = Math.sin(clamp((t - a) / 0.6) * Math.PI); $('card' + i).style.transform += ` translateY(${-q * 10}px)`; }
+  }
+  // fly dots
+  let fly = null;
+  ADD.forEach((a, i) => { const d = t - a; if (d >= 0 && d < 0.55) fly = { i, p: d / 0.55 }; });
+  if (fly) {
+    const p = E.inOut(fly.p), A = BTN[fly.i], B = CART_IC;
+    const cx = (A.x + B.x) / 2, cy = Math.min(A.y, B.y) - 260;
+    const x = (1 - p) * (1 - p) * A.x + 2 * (1 - p) * p * cx + p * p * B.x;
+    const y = (1 - p) * (1 - p) * A.y + 2 * (1 - p) * p * cy + p * p * B.y;
+    const el = $('fly'); el.style.left = x + 'px'; el.style.top = y + 'px';
+    S(el, { o: 1, s: lerp(1.2, 0.7, p) });
+  } else S('fly', { o: 0 });
+  // count
+  let n = 0; ADD.forEach(a => { if (t >= a + 0.55) n++; });
+  const barIn = clamp((t - (ADD[0] + 0.45)) / 0.6);
+  S('cartbar', { o: clamp(barIn * 2.5), y: (1 - spring(barIn)) * 180 });
+  $('cbbadge').textContent = Math.max(n, 1);
+  const lastArr = n > 0 ? ADD[n - 1] + 0.55 : 0;
+  const bump = n > 0 ? Math.sin(clamp((t - lastArr) / 0.35) * Math.PI) : 0;
+  $('cbbadge').style.transform = `scale(${1 + bump * 0.45})`;
+  // text roll
+  const pr = n > 1 ? E.out(clamp((t - lastArr) / 0.4)) : 1;
+  $('cbA').textContent = CNT[Math.max(n, 1)]; $('cbB').textContent = CNT[Math.max(n - 1, 1)];
+  S('cbA', { o: n > 1 ? pr : 1, y: n > 1 ? (1 - pr) * 40 : 0 });
+  S('cbB', { o: n > 1 ? 1 - pr : 0, y: n > 1 ? -pr * 40 : 0 });
+  // cursor
+  const keys = [[0.9, 1500, 1060], [1.65, BTN[0].x + 30, BTN[0].y + 6], [2.6, BTN[0].x + 30, BTN[0].y + 6], [3.35, BTN[1].x + 30, BTN[1].y + 6], [4.3, BTN[1].x + 30, BTN[1].y + 6], [5.05, BTN[2].x + 30, BTN[2].y + 6], [6.4, BTN[2].x + 30, BTN[2].y + 6], [7.2, CTA.x + 10, CTA.y + 6]];
+  const c = cursorPath(t, keys);
+  const ck = clickAmt(t, [1.75, 3.45, 5.15, 7.5]);
+  const cur = $('s4cur'); cur.style.left = c.x + 'px'; cur.style.top = c.y + 'px';
+  S(cur, { o: clamp((t - 0.9) / 0.3), s: 1 - ck * 0.15 });
+  const ctaP = clickAmt(t, [7.45]);
+  $('cbcta').style.transform = `scale(${1 - ctaP * 0.07})`;
+  ripple('s4rip', t, [1.75, 3.45, 5.15, 7.5], [{ x: BTN[0].x + 30, y: BTN[0].y + 6 }, { x: BTN[1].x + 30, y: BTN[1].y + 6 }, { x: BTN[2].x + 30, y: BTN[2].y + 6 }, { x: CTA.x + 10, y: CTA.y + 6 }]);
+}
+
+function s5(t) {
+  rise('s5eb', t, 0.2, { dy: 20 });
+  rise('s5title', t, 0.3, { dy: 40 });
+  rise('s5price', t, 0.6, { dy: 40, s0: 0.94 });
+  [0, 1, 2].forEach(i => rise('tk' + i, t, 0.8 + i * 0.1, { dy: 50 }));
+  const steps = [1.3, 2.7, 4.1], vals = [30000, 50000, 70000];
+  let v = 0;
+  steps.forEach((t0, i) => {
+    const p = P(t, t0, 0.8, E.out);
+    $('tb' + i).style.width = (p * 100) + '%';
+    if (t >= t0) v = lerp(i ? vals[i - 1] : 0, vals[i], p);
+    const l = $('tk' + i).querySelector('.l');
+    l.style.color = t >= t0 + 0.3 ? '#0a0a0a' : '#b8b8bd';
+  });
+  $('s5num').textContent = fmt(Math.round(v / 100) * 100);
+  const bump = steps.reduce((m, t0) => Math.max(m, t > t0 + 0.7 && t < t0 + 1.05 ? Math.sin((t - t0 - 0.7) / 0.35 * Math.PI) : 0), 0);
+  $('s5price').style.transform += ` scale(${1 + bump * 0.03})`;
+  const ba = clamp((t - 3.2) / 0.45), bb = clamp((t - 4.7) / 0.5);
+  S('s5badgeA', { o: clamp(ba * 2) * (1 - clamp(bb * 3)), s: lerp(0.6, 1, spring(ba)) });
+  $('s5badgeA').style.transform = `translateX(-50%) scale(${lerp(0.6, 1, spring(ba))})`;
+  S('s5badgeB', { o: clamp(bb * 2), s: lerp(0.7, 1, spring(bb)), y: (1 - clamp(bb * 2)) * 20 });
+}
+
+function s6(t) {
+  rise('s6title', t, 0.2, { dy: 40 });
+  rise('s6subA', t, 0.4, { dy: 20 });
+  const sw = P(t, 9.2, 0.5);
+  if (t > 9.2) S('s6subA', { o: 1 - sw, y: -sw * 24 });
+  S('s6subB', { o: sw, y: (1 - sw) * 24 });
+  rise('s6card', t, 0.5, { d: 1, dy: 90, s0: 0.97 });
+  // chip select
+  const pc = clamp((t - 1.75) / 0.25);
+  S($('chip0').querySelector('.on'), { o: pc });
+  $('chip0').style.transform = `scale(${1 - clickAmt(t, [1.65]) * 0.06})`;
+  // date
+  const DATE = '20.12.2026';
+  const nd = Math.floor(clamp((t - 2.7) / 0.6) * DATE.length);
+  $('s6dval').textContent = DATE.slice(0, nd);
+  $('s6dph').style.display = nd > 0 ? 'none' : 'inline';
+  $('s6date').style.borderColor = t > 2.55 && t < 3.5 ? '#e5141b' : '#2e2e32';
+  // message typing
+  const nm = Math.floor(clamp((t - 3.6) / 3.3) * MSG.length);
+  $('s6msg').textContent = MSG.slice(0, nm);
+  $('s6caret').style.opacity = (t > 3.3 && t < 7.4) ? ((t * 2.2) % 1 < 0.6 ? 1 : 0) : 0;
+  // button press
+  const bp = clickAmt(t, [7.95]);
+  $('s6btn').style.transform = `scale(${1 - bp * 0.05})`;
+  $('s6btn').style.boxShadow = `0 0 0 ${(clamp((t - 7.95) / 0.6) < 1 && t > 7.95) ? (clamp((t - 7.95) / 0.6) * 30).toFixed(1) : 0}px rgba(229,20,27,${(1 - clamp((t - 7.95) / 0.6)) * 0.35})`;
+  // cursor
+  const chipP = { x: 290, y: 341 }, dateP = { x: 330, y: 470 }, btnP = { x: 600, y: 965 };
+  const keys = [[1.0, 700, 1080], [1.55, chipP.x, chipP.y], [2.0, chipP.x, chipP.y], [2.5, dateP.x, dateP.y], [7.0, dateP.x + 40, dateP.y + 30], [7.8, btnP.x, btnP.y]];
+  const c = cursorPath(t, keys);
+  const ck = clickAmt(t, [1.65, 2.55, 7.95]);
+  const cur = $('s6cur'); cur.style.left = c.x + 'px'; cur.style.top = c.y + 'px';
+  S(cur, { o: clamp((t - 1.0) / 0.3) * (1 - clamp((t - 8.6) / 0.4)), s: 1 - ck * 0.15 });
+  ripple('s6rip', t, [1.65, 2.55, 7.95], [chipP, dateP, btnP]);
+  // phone + sent message
+  const pp = clamp((t - 0.75) / 1.0);
+  S('s6phone', { o: clamp(pp * 2.5), y: (1 - E.out(pp)) * 260, s: lerp(0.94, 1, E.out(pp)) });
+  const ps = clamp((t - 8.95) / 0.55);
+  S('s6sent', { o: clamp(ps * 3), s: lerp(0.5, 1, spring(ps)), y: (1 - E.out(ps)) * 50 });
+  $('ticks').style.color = t > 9.9 ? '#34b7f1' : '#8a9786';
+  const ty = clamp((t - 10.6) / 0.3);
+  S('csA', { o: 1 - ty }); S('csB', { o: ty });
+}
+
+function s7(t) {
+  rise('s7title', t, 0.2, { dy: 40 });
+  [0, 1, 2].forEach(i => {
+    const t0 = 0.4 + i * 0.16;
+    const p = clamp((t - t0) / 1.0);
+    const fl = Math.sin(t * 1.3 + i * 1.7) * 7;
+    const sBase = i === 1 ? 1.06 : 0.97;
+    S('ph' + i, { o: clamp(p * 3), y: (1 - E.out(p)) * 260 + fl, s: sBase * lerp(0.9, 1, E.out(p)), r: (1 - E.out(p)) * (i - 1) * 6 });
+    rise('pcap' + i, t, [1.8, 3.0, 3.5][i], { dy: 20 });
+  });
+  const sw = P(t, 5.0, 0.6, E.inOut);
+  S('ph1b', { o: sw });
+  S('pcap1a', { o: 1 - sw, y: -sw * 20 });
+  S('pcap1b', { o: sw, y: (1 - sw) * 20 });
+  // slow scroll inside left phone for life
+  document.querySelector('#ph0 .shot').style.transform = `translateY(${-P(t, 1.5, 5, E.inOut) * 0}px)`;
+}
+
+function s8(t) {
+  rise('s8eb', t, 0.15, { dy: 20 });
+  const p = clamp((t - 0.3) / 0.6);
+  S('s8big', { o: clamp(p * 2.5), s: lerp(1.25, 1, spring(p)), b: (1 - clamp(p * 2)) * 20 });
+  rise('s8line', t, 0.7, { dy: 30 });
+  rise('s8bars', t, 1.1, { dy: 30 });
+  const sh = P(t, 1.8, 1.4, E.inOut);
+  $('s8fill').style.width = lerp(100, 7.5, sh) + '%';
+  const mb = lerp(10.2, 0.76, sh);
+  $('s8mb').textContent = (sh >= 1 ? '0,76' : mb.toFixed(1).replace('.', ',')) + ' МБ';
+  $('s8mb').style.color = sh > 0.98 ? '#ff5a5f' : '#fff';
+  [...$('s8chips').children].forEach((c, i) => rise(c, t, 3.3 + i * 0.12, { dy: 30, blur: 10 }));
+}
+
+function s9(t) {
+  RING.forEach((_, i) => {
+    const p = clamp((t - 0.05 - i * 0.06) / 0.8);
+    const [x, y] = RINGPOS[i];
+    const dx = (x - 960) * 0.25, dy = (y - 540) * 0.25;
+    S('rp' + i, { o: clamp(p * 2), s: lerp(0.3, 1, spring(p)), x: -(1 - E.out(p)) * dx, y: -(1 - E.out(p)) * dy + Math.sin(t * 1.4 + i) * 6 });
+  });
+  const pl = clamp((t - 0.3) / 0.8);
+  S('s9logo', { o: clamp(pl * 2.5), s: lerp(1.3, 1, spring(pl)), b: (1 - clamp(pl * 2)) * 24 });
+  rise('s9line', t, 1.0, { dy: 30 });
+  const pp = clamp((t - 3.2) / 0.5);
+  S('s9pill', { o: clamp(pp * 2), s: lerp(0.7, 1, spring(pp)) * (t > 4.2 ? 1 + 0.025 * Math.sin((t - 4.2) * 4) : 1) });
+}
+
+// ---------- preview mode ----------
+window.ready = Promise.all([...document.images].map(im => im.decode().catch(() => {})).concat([400, 500, 600, 700, 800, 900].map(w => document.fonts.load(`${w} 40px IDX`, 'Аә₸')))).then(() => document.fonts.ready);
+if (!location.search.includes('render')) {
+  const m = location.hash.match(/t=([\d.]+)/);
+  const start = performance.now() - (m ? +m[1] * 1000 : 0);
+  const loop = () => { render(((performance.now() - start) / 1000) % DURATION); requestAnimationFrame(loop); };
+  window.ready.then(loop);
+}
+</script>
+</body>
+</html>
